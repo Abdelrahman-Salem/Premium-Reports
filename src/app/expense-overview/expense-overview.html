@@ -78,8 +78,19 @@
         @if (!report.topAccounts.length) { <p class="empty-note">{{ text('لا توجد مصروفات موجبة في الفترة.', 'There are no positive expense balances in this period.') }}</p> }
       </article>
 
+      <article class="reference-sheet expense-sheet" id="expense-account-details">
+        <header class="section-header"><div><span class="section-number">03</span><h2>{{ text('تفاصيل مجموعات المصروفات', 'Expense Group Details') }}</h2></div></header>
+        @for (group of report.groups; track group.id) {
+          <section class="expense-group" [attr.aria-labelledby]="'expense-group-' + group.id">
+            <header class="expense-group-heading"><h3 [id]="'expense-group-' + group.id">{{ text(group.ar, group.en) }} <small>{{ group.accounts.length }} {{ text('حساب', 'accounts') }}</small></h3><strong dir="ltr">{{ group.amount | number:'1.0-0' }} <small>{{ share(group.amount) === null ? '—' : (share(group.amount) | percent:'1.1-1') }}</small></strong></header>
+            <div class="expense-group-content"><app-expense-bars [items]="groupItems(group)" [label]="text(group.ar, group.en)" /></div>
+          </section>
+        }
+        <p class="chart-note">{{ text('نسب الحسابات محسوبة من إجمالي المصروفات المعروضة، وليست من إجمالي المجموعة. مرّر على أي رقم لعرض قيمته الدقيقة.', 'Account shares use total displayed expenses, not the group total. Hover over a chart row for the exact amount.') }}</p>
+      </article>
+
       <article class="reference-sheet expense-sheet" id="expense-monthly">
-        <header class="section-header"><div><span class="section-number">03</span><h2>{{ text('المصروفات الشهرية', 'Monthly Expenses') }}</h2></div><span>SAR</span></header>
+        <header class="section-header"><div><span class="section-number">04</span><h2>{{ text('المصروفات الشهرية', 'Monthly Expenses') }}</h2></div><span>SAR</span></header>
         @for (months of monthWindows(); track $index) {
           <div class="expense-column-window"><app-performance-columns [items]="monthColumns(months)" [label]="text('مصروفات كل شهر ونسبته من إجمالي الفترة', 'Monthly expenses and share of period total')" /></div>
         }
@@ -87,12 +98,12 @@
       </article>
 
       <article class="reference-sheet expense-sheet" id="expense-top-months">
-        <header class="section-header"><div><span class="section-number">04</span><h2>{{ text('أعلى 5 شهور مصروفات', 'Top 5 Months by Expenses') }}</h2></div><span>SAR</span></header>
+        <header class="section-header"><div><span class="section-number">05</span><h2>{{ text('أعلى 5 شهور مصروفات', 'Top 5 Months by Expenses') }}</h2></div><span>SAR</span></header>
         <app-expense-bars [items]="report.topMonths" [highlight]="true" [label]="text('أعلى الشهور مصروفات', 'Months with highest expenses')" />
       </article>
 
       <article class="reference-sheet expense-sheet" id="expense-month-details">
-        <header class="section-header"><div><span class="section-number">05</span><h2>{{ text('أكبر 5 بنود في كل شهر', 'Top 5 Expenses by Month') }}</h2></div><span>SAR</span></header>
+        <header class="section-header"><div><span class="section-number">06</span><h2>{{ text('أكبر 5 بنود في كل شهر', 'Top 5 Expenses by Month') }}</h2></div><span>SAR</span></header>
         <div class="expense-month-grid">
           @for (month of report.months; track month.key) {
             <section class="expense-month-card">
@@ -107,21 +118,10 @@
 
       @if (!scoped()) {
         <article class="reference-sheet expense-sheet" id="expense-centres">
-          <header class="section-header"><div><span class="section-number">06</span><h2>{{ text('المصروفات حسب مركز التكلفة', 'Expenses by Cost Centre') }}</h2></div><span>SAR</span></header>
+          <header class="section-header"><div><span class="section-number">07</span><h2>{{ text('المصروفات حسب مركز التكلفة', 'Expenses by Cost Centre') }}</h2></div><span>SAR</span></header>
           <div class="expense-column-window"><app-performance-columns [items]="centreColumns()" [label]="text('مصروفات المراكز المختارة ونسبتها من الإجمالي', 'Selected centre expenses and share of the total')" /></div>
         </article>
       } @else { <p class="centre-scope-note">{{ text('لعرض مقارنة مصروفات المراكز، اختر كل المجموعات وكل الحسابات.', 'Select all groups and accounts to view the cost centre comparison.') }}</p> }
-
-      <article class="reference-sheet expense-sheet" id="expense-account-details">
-        <header class="section-header"><div><span class="section-number">07</span><h2>{{ text('تفاصيل مجموعات المصروفات', 'Expense Group Details') }}</h2></div></header>
-        @for (group of report.groups; track group.id) {
-          <section class="expense-group" [attr.aria-labelledby]="'expense-group-' + group.id">
-            <header class="expense-group-heading"><h3 [id]="'expense-group-' + group.id">{{ text(group.ar, group.en) }} <small>{{ group.accounts.length }} {{ text('حساب', 'accounts') }}</small></h3><strong dir="ltr">{{ group.amount | number:'1.0-0' }} <small>{{ share(group.amount) === null ? '—' : (share(group.amount) | percent:'1.1-1') }}</small></strong></header>
-            <div class="expense-group-content"><app-expense-bars [items]="groupItems(group)" [label]="text(group.ar, group.en)" /></div>
-          </section>
-        }
-        <p class="chart-note">{{ text('نسب الحسابات محسوبة من إجمالي المصروفات المعروضة، وليست من إجمالي المجموعة. مرّر على أي رقم لعرض قيمته الدقيقة.', 'Account shares use total displayed expenses, not the group total. Hover over a chart row for the exact amount.') }}</p>
-      </article>
     } @else {
       <div class="expense-empty" role="status"><span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 27h23M9 25V14m7 11V6m7 19V11" stroke-linecap="round"/></svg></span><h2>{{ busy() ? text('جاري تحميل ومراجعة المصروفات', 'Loading and verifying expenses') : text('تحليل المصروفات', 'Expense Analysis') }}</h2><p>{{ busy() ? text('نحمّل الحسابات كاملة ونطابق إجماليات كل شهر مع المراكز المختارة.', 'Fetching all account pages and reconciling monthly totals against the selected centres.') : text('حدد الفترة والمراكز لعرض التقرير.', 'Select the period and centres to load the report.') }}</p></div>
     }
