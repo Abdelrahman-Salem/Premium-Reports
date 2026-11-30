@@ -46,7 +46,15 @@ describe('ExpenseOverview', () => {
     expect(element.querySelectorAll('.expense-month-card')).toHaveLength(11);
     expect(element.querySelectorAll('.expense-group')).toHaveLength(11);
     expect(element.querySelectorAll('.expense-group .expense-bar-row')).toHaveLength(76);
-    expect(element.querySelector('#expense-centres')).not.toBeNull();
+    expect(Array.from(element.querySelectorAll('.expense-sheet[id]'), (section) => section.id)).toEqual([
+      'expense-groups',
+      'expense-top-accounts',
+      'expense-account-details',
+      'expense-monthly',
+      'expense-top-months',
+      'expense-month-details',
+      'expense-centres',
+    ]);
     expect(fixture.componentInstance.printReady()).toBe(true);
   });
 
