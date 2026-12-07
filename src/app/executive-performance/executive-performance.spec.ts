@@ -23,9 +23,12 @@ describe('ExecutivePerformance service deductions chart', () => {
     element.querySelector<HTMLButtonElement>('.filter-run')!.click();fixture.detectChanges();
   });
 
-  it('adds the chart immediately below the original and leaves headline financial figures unchanged', () => {
+  it('places the chart last in the report and leaves headline financial figures unchanged', () => {
     const chart = element.querySelector('#service-income-after-expenses')!;
-    expect(chart.previousElementSibling?.textContent).toContain('مساهمة فئات الخدمات في الإيراد المحاسبي');
+    const sheet = chart.closest('.reference-sheet')!;
+    expect(element.querySelectorAll('#service-income-after-expenses')).toHaveLength(1);
+    expect(element.querySelector('.reference-content')?.lastElementChild).toBe(sheet);
+    expect(sheet.previousElementSibling?.classList.contains('centre-performance-sheet')).toBe(true);
     expect(element.querySelectorAll('.service-share-list .service-income-amount')).toHaveLength(7);
     expect(element.querySelector('.service-share-list .service-income-amount')?.textContent).toContain('4,692,018.56');
     expect(element.querySelector('.service-share-list .service-income-share')?.textContent).toContain('38.7%');

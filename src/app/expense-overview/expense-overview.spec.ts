@@ -47,13 +47,13 @@ describe('ExpenseOverview', () => {
     expect(element.querySelectorAll('.expense-group')).toHaveLength(11);
     expect(element.querySelectorAll('.expense-group .expense-bar-row')).toHaveLength(76);
     expect(Array.from(element.querySelectorAll('.expense-sheet[id]'), (section) => section.id)).toEqual([
-      'expense-groups',
-      'expense-top-accounts',
-      'expense-account-details',
       'expense-monthly',
       'expense-top-months',
       'expense-month-details',
       'expense-centres',
+      'expense-groups',
+      'expense-top-accounts',
+      'expense-account-details',
     ]);
     expect(fixture.componentInstance.printReady()).toBe(true);
   });

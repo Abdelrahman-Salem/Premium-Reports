@@ -2,6 +2,8 @@
 
 Expense Analysis replaces the former service-sales page, occupying the first Additional reports slot and opening by default. It combines the supplied four-page Expense Report and two-page Monthly Expenses designs. Navy (`#1b365d` / `#0f2444`), red (`#b23a3a`) and pale grey are used for group bars, rankings and monthly columns. PDF reference figures are never application defaults.
 
+After the shared report summary, Monthly Expenses (file 2) comes first: monthly columns, top-five months and monthly account cards. The cost-centre comparison follows, then Expense Report Chart (file 1): group summary, top-five accounts and always-visible group details. PDF export follows this same section order.
+
 ## Sources and completeness
 
 - `/api/reports/finance/profit-loss/monthly-accounts`: ledger IDs, categories and signed monthly balances.
