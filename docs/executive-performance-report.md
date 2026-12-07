@@ -25,7 +25,7 @@ The first two routes map to the existing TRAACS monthly account P&L and month-an
 
 ## Service Revenue After Specified Expenses
 
-A second horizontal chart immediately follows Revenue by Service Category. It uses the same verified, period- and centre-scoped income and expense ledgers already loaded for the report. The original category chart now displays each service's accounting income in SAR to two decimals alongside its existing percentage, on screen and in the PDF. Its calculations, P&L KPIs, net profit and financial requests are unchanged.
+A second horizontal chart appears in its own final report section, after Cost Centre Performance, both on screen and in the PDF. It uses the same verified, period- and centre-scoped income and expense ledgers already loaded for the report. The original category chart now displays each service's accounting income in SAR to two decimals alongside its existing percentage, on screen and in the PDF. Its calculations, P&L KPIs, net profit and financial requests are unchanged.
 
 The reference image specifies these ledger assignments:
 
